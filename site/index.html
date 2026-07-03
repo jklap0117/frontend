@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CIPP/US Daily Quiz</title>
+  <meta name="description" content="Daily 10-question CIPP/US exam practice quiz">
+
+  <meta name="theme-color" content="#1c2b46">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- iOS home-screen app support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CIPP/US Quiz">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view" hidden>
+      <header class="home-header">
+        <h1 class="app-title">CIPP/US Daily Quiz</h1>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">⚙</button>
+      </header>
+
+      <div class="streak-card">
+        <div class="streak-main">
+          <span class="streak-flame" aria-hidden="true">🔥</span>
+          <span id="streak-current" class="streak-number">0</span>
+        </div>
+        <div class="streak-label">day streak</div>
+        <div id="streak-longest" class="streak-longest">Longest: 0</div>
+      </div>
+
+      <div id="today-status" class="today-status"></div>
+
+      <button id="btn-start" class="btn btn-primary btn-big"></button>
+
+      <div id="bank-progress" class="bank-progress"></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="view-quiz" class="view" hidden>
+      <header class="quiz-header">
+        <button id="btn-quiz-home" class="icon-btn" aria-label="Back to home">←</button>
+        <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 10</div>
+        <div class="quiz-header-spacer"></div>
+      </header>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="q-domain" class="q-domain"></div>
+      <div id="q-text" class="q-text"></div>
+
+      <div id="q-options" class="q-options"></div>
+
+      <div id="feedback" class="feedback" hidden>
+        <div id="feedback-verdict" class="feedback-verdict"></div>
+        <div id="feedback-explanation" class="feedback-explanation"></div>
+        <button id="btn-next" class="btn btn-primary btn-big"></button>
+      </div>
+    </section>
+
+    <!-- ============ SUMMARY ============ -->
+    <section id="view-summary" class="view" hidden>
+      <header class="home-header">
+        <h1 class="app-title">Today's Results</h1>
+        <div class="quiz-header-spacer"></div>
+      </header>
+
+      <div class="score-card">
+        <div id="score-big" class="score-big">0/10</div>
+        <div id="score-note" class="score-note"></div>
+        <div id="score-streak" class="score-streak"></div>
+      </div>
+
+      <div id="summary-list" class="summary-list"></div>
+
+      <button id="btn-summary-home" class="btn btn-primary btn-big">Done</button>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view" hidden>
+      <header class="home-header">
+        <button id="btn-settings-back" class="icon-btn" aria-label="Back">←</button>
+        <h1 class="app-title">Settings</h1>
+        <div class="quiz-header-spacer"></div>
+      </header>
+
+      <div class="settings-block">
+        <div id="settings-stats" class="settings-stats"></div>
+        <button id="btn-reset" class="btn btn-danger btn-big">Reset all progress</button>
+        <p class="settings-note">
+          Clears your streak, question history, and today's session. This cannot be undone.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

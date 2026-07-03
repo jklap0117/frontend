@@ -1,46 +1,74 @@
-# Getting Started with Create React App
+# CIPP/US Daily Quiz
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A mobile-first static web app for daily CIPP/US exam practice. Every day it
+serves 10 questions from a 191-question bank, with instant feedback and
+explanations, a completion streak, and no repeats until the whole bank has
+been cycled through. All progress lives in the browser's localStorage — no
+backend needed.
 
-## Available Scripts
+## Structure
 
-In the project directory, you can run:
+```
+site/                  ← the deployable app (this is what Netlify publishes)
+  index.html
+  app.js               ← all app logic (daily selection, streak, resume)
+  styles.css
+  questions.js         ← GENERATED question data (191 questions)
+  manifest.webmanifest ← PWA manifest (home-screen install)
+  sw.js                ← service worker (offline support)
+  icon-*.png, apple-touch-icon.png
+scripts/
+  parse-questions.mjs  ← markdown → questions.js parser
+  make-icons.mjs       ← regenerates the PNG icons
+question-bank/
+  CIPPUS_Question_Bank.md  ← source question bank
+netlify.toml           ← tells Netlify to publish site/
+```
 
-### `npm start`
+## Updating the questions
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Edit `question-bank/CIPPUS_Question_Bank.md` (keep the same `**Qn** — *Domain*`
+/ options / `> **Answer: X.**` format), then regenerate:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```
+node scripts/parse-questions.mjs question-bank/CIPPUS_Question_Bank.md site/questions.js
+```
 
-### `npm test`
+Commit the regenerated `site/questions.js` along with the markdown. Also bump
+the `CACHE` version string in `site/sw.js` so installed phones pick up the new
+data promptly.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Deploying to Netlify
 
-### `npm run build`
+### Option A — connect the GitHub repo (recommended)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Sign up / log in at https://app.netlify.com (free tier).
+2. **Add new site → Import an existing project → GitHub**, authorize Netlify,
+   and pick this repository.
+3. Netlify reads `netlify.toml` automatically: leave the build command empty
+   and the publish directory as `site`. Click **Deploy**.
+4. Every push to the deployed branch republishes the site automatically —
+   ideal for occasional tweaks.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Option B — drag and drop
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Log in at https://app.netlify.com.
+2. Go to **Sites** and drag the `site/` folder onto the drop zone
+   ("Want to deploy a new site without connecting to Git? Drag and drop your
+   site output folder here").
+3. Done — but every future tweak means re-dragging the folder.
 
-### `npm run eject`
+Either way you get a free `https://<name>.netlify.app` URL (rename it under
+**Site configuration → Change site name**). HTTPS is automatic, which is
+required for the service worker / home-screen install to work.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Adding to your phone's home screen
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**iPhone (Safari):** open the site → tap the Share button → **Add to Home
+Screen** → **Add**. It launches full-screen with no browser chrome.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+**Android (Chrome):** open the site → tap the ⋮ menu → **Add to Home screen**
+(or accept the install prompt) → **Add**.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Progress is stored per-browser via localStorage, so always open it from the
+same home-screen icon to keep your streak.

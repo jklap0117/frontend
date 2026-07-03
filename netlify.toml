@@ -1,0 +1,10 @@
+# Netlify config: this repo has no build step — the deployable app is the
+# static files in site/.
+[build]
+  publish = "site"
+
+# Never cache the service worker file itself, so app updates roll out promptly.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
